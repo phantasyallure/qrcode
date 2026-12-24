@@ -87,9 +87,9 @@ h1{font:700 clamp(21px,6.4vw,28px)/1.45 Cinzel,'Cormorant Garamond',serif;letter
 #tag{font:italic 600 21px/1.4 'Cormorant Garamond',serif;color:#3b2a0a;text-shadow:none}
 html[lang=ar] #tag{font:700 22px/1.6 'Aref Ruqaa',serif}
 .lang{padding:11px}
-.where{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:18px;background:#fffaf1e6;color:#3b2a0a;font-size:14px;font-weight:500;line-height:1.4;text-decoration:none}
-.where svg{flex:none;color:#8a6410}
-.switching .where{opacity:0}.where{transition:opacity .2s}
+.btn.where{margin-top:14px;background:#fff;color:#8a6410}
+.where .ico{background:#fdecea}
+.switching .where{opacity:0}
 </style>
 </head>
 <body>
@@ -101,7 +101,7 @@ html[lang=ar] #tag{font:700 22px/1.6 'Aref Ruqaa',serif}
 <h1 dir="ltr">Pâtisserie Ventdome</h1>
 <p id="tag"></p>
 <nav id="links"></nav>
-<a class="where" href="https://www.google.com/maps/place/Hotel+Vent+dome+Khaled/@35.7072206,-0.5635214,17z/data=!4m9!3m8!1s0xd7e63b865a1a663:0x64244b855125bf29!5m2!4m1!1i2!8m2!3d35.7072206!4d-0.5609465!16s%2Fg%2F11s8t4190q?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="addr"></span></a>
+<a class="btn where" href="https://www.google.com/maps/place/Hotel+Vent+dome+Khaled/@35.7072206,-0.5635214,17z/data=!4m9!3m8!1s0xd7e63b865a1a663:0x64244b855125bf29!5m2!4m1!1i2!8m2!3d35.7072206!4d-0.5609465!16s%2Fg%2F11s8t4190q?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ea4335" d="M12 1.500a8.200 8.200 0 0 0-8.200 8.200c0 5.300 5.500 10.400 7.200 12.400a1.300 1.300 0 0 0 2 0c1.700-2 7.200-7.100 7.200-12.400A8.200 8.200 0 0 0 12 1.500z"/><circle cx="12" cy="9.700" r="3" fill="#fff"/></svg></span><span id="addr"></span></a>
 </div></div></main>
 <script>// Fill these two values from Supabase: Project Settings > API
 const SUPABASE_URL = '';
@@ -134,7 +134,7 @@ const svg = p => '<svg viewBox="0 0 24 24" fill="currentColor">' + p + '</svg>';
 </script>
 <script>
 const BRAND={Instagram:'linear-gradient(100deg,#f58529,#dd2a7b 45%,#8134af 75%,#515bd4)',TikTok:'#010101',Facebook:'#1877f2',WhatsApp:'#128c4a',Snapchat:'#fffc00','X (Twitter)':'#000',YouTube:'#e00000',Telegram:'#1c8fd0',LinkedIn:'#0a66c2',Pinterest:'#bd081c','Google Maps':'#1a73e8'};
-const T={fr:{tag:'L’art de sublimer vos instants',call:'Appelez-nous',other:'العربية',addr:'Hôtel Vent-Dôme Khaled, Boulevard des Lyons, Oran'},ar:{tag:'فنٌّ يُحلّي أجمل لحظاتكم',call:'اتصلوا بنا',other:'Français',addr:'فندق فان دوم خالد، شارع ليون، وهران'}};
+const T={fr:{tag:'L’art de sublimer vos instants',call:'Appelez-nous',other:'العربية',addr:'Localisation'},ar:{tag:'فنٌّ يُحلّي أجمل لحظاتكم',call:'اتصلوا بنا',other:'Français',addr:'الموقع'}};
 let data=DEFAULTS,lang='fr';
 try{lang=localStorage.getItem('lang')==='ar'?'ar':'fr'}catch(e){}
 function button(icon,label,href,i,cls){
